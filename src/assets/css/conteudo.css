@@ -1,0 +1,423 @@
+/* =========================================================
+   PontoEdu — Materiais do tópico (HU02): Resumo, Videoaula,
+   Exercícios e Gabarito do tópico.
+   Usa as cores, o cabeçalho e o menu de simulado-style.css;
+   aqui ficam só as peças novas destas telas.
+   ========================================================= */
+
+.estudo-page {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 32px 40px 48px;
+}
+
+/* ---------- Abas (cada aba é uma página) ---------- */
+.abas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--borda);
+}
+
+.abas a {
+  padding: 14px 8px;
+  border-bottom: 3px solid transparent;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cinza);
+}
+
+.abas a:hover {
+  color: var(--texto);
+  background: var(--cinza-claro);
+}
+
+.abas a[aria-current="page"] {
+  color: var(--roxo);
+  background: var(--roxo-claro);
+  border-bottom-color: var(--roxo);
+}
+
+.aba-conteudo {
+  padding: 28px 32px 32px;
+}
+
+.estudo-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* foco visível em tudo que é clicável nestas telas */
+.estudo-page a:focus-visible,
+.estudo-page button:focus-visible,
+.answers-page a:focus-visible {
+  outline: 3px solid var(--roxo);
+  outline-offset: 2px;
+}
+
+/* ---------- Resumo ---------- */
+.resumo h1 {
+  margin-bottom: 14px;
+  font-family: var(--fonte-titulo);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.resumo > p {
+  margin-bottom: 24px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.bloco {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  border-left: 4px solid var(--roxo);
+  border-radius: 10px;
+  background: var(--cinza-claro);
+}
+
+.bloco:last-child {
+  margin-bottom: 0;
+}
+
+.bloco h2 {
+  margin-bottom: 6px;
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bloco p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ---------- Videoaula (prévia; o vídeo de verdade entra depois) ---------- */
+.video-tela {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e1b4b, #2a2d63);
+}
+
+.video-play {
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding-left: 4px; /* centraliza o triângulo */
+  border-radius: 50%;
+  background: var(--roxo);
+  color: var(--branco);
+}
+
+.video-duracao {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #000000;
+  color: var(--branco);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+}
+
+.video-progresso {
+  height: 6px;
+  margin-top: 18px;
+  border-radius: 3px;
+  background: var(--cinza-claro);
+  overflow: hidden;
+}
+
+.video-progresso span {
+  display: block;
+  height: 100%;
+  background: var(--roxo);
+  transition: width 0.1s linear;
+}
+
+.video-tempos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  color: var(--cinza);
+}
+
+.video-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.video-info h1 {
+  font-family: var(--fonte-titulo);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.video-info p {
+  color: var(--cinza);
+}
+
+.selo-gratis {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #DCFCE7;
+  color: #15803D;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Exercícios ---------- */
+.ex-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.ex-numeros {
+  display: flex;
+  gap: 8px;
+}
+
+.ex-numeros a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cinza-claro);
+  color: var(--cinza);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ex-area {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  color: var(--cinza);
+}
+
+/* Mostra só uma questão: a do endereço (#ex1, #ex2) ou a primeira */
+.ex-questao {
+  display: none;
+}
+
+.ex-questao:target,
+.ex-lista:not(:has(.ex-questao:target)) .ex-questao:first-child {
+  display: block;
+}
+
+/* Número da questão que está na tela */
+.aba-conteudo:has(#ex1:target) .ex-numeros a[href="#ex1"],
+.aba-conteudo:has(#ex2:target) .ex-numeros a[href="#ex2"],
+.aba-conteudo:not(:has(.ex-questao:target)) .ex-numeros a[href="#ex1"] {
+  background: var(--roxo);
+  color: var(--branco);
+}
+
+/* Questão já respondida ganha um contorno */
+.aba-conteudo:has([name="q1"]:checked) .ex-numeros a[href="#ex1"],
+.aba-conteudo:has([name="q2"]:checked) .ex-numeros a[href="#ex2"] {
+  box-shadow: inset 0 0 0 2px var(--roxo);
+}
+
+.ex-enunciado {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  background: var(--cinza-claro);
+  font-size: 15px;
+}
+
+.ex-alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex-alternativa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.ex-alternativa:hover {
+  border-color: var(--roxo);
+}
+
+/* o rádio fica invisível, mas continua funcionando no teclado */
+.ex-alternativa input {
+  position: absolute;
+  opacity: 0;
+}
+
+.ex-letra {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cinza-claro);
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ex-alternativa:has(input:checked) {
+  border-color: var(--roxo);
+  background: var(--roxo-claro);
+}
+
+.ex-alternativa:has(input:checked) .ex-letra {
+  background: var(--roxo);
+  color: var(--branco);
+}
+
+.ex-alternativa:has(input:focus-visible) {
+  outline: 3px solid var(--roxo);
+  outline-offset: 2px;
+}
+
+.ex-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Botão fica apagado até marcar uma alternativa (como no protótipo) */
+.ex-questao:not(:has(input:checked)) .ex-acoes .button-primary,
+.ex-lista:not(:has([name="q1"]:checked)) #ex2 .ex-acoes .button-primary {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ex-aviso {
+  display: none;
+  margin-top: 16px;
+  color: #92400E;
+}
+
+.ex-aviso a {
+  color: var(--roxo);
+  text-decoration: underline;
+}
+
+.ex-lista:not(:has([name="q1"]:checked)) .ex-aviso {
+  display: block;
+}
+
+/* ---------- Gabarito do tópico ---------- */
+.revisao .callout-title {
+  margin-bottom: 4px;
+}
+
+.revisao p {
+  margin-bottom: 0;
+}
+
+/* Aviso verde quando o aluno acerta todas as questões */
+.callout.sucesso {
+  border-color: #86EFAC;
+  background: #F0FDF4;
+  color: #14532D;
+}
+
+.callout.sucesso .callout-title {
+  color: #166534;
+}
+
+.callout.sucesso .callout-title > span[aria-hidden="true"] {
+  display: none;
+}
+
+/* Mensagem quando o aluno tenta enviar sem responder tudo */
+.ex-erro {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--vermelho-claro);
+  color: var(--vermelho);
+  font-weight: 500;
+}
+
+/* Questão que o aluno deixou em branco */
+.answer-result.is-sem-resposta {
+  background: var(--cinza-claro);
+  color: var(--cinza);
+}
+
+/* "Sua resposta: A" ao lado do gabarito de cada questão */
+.sua-resposta {
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  color: var(--cinza);
+}
+
+/* "✓ Resumo lido": aparece quando a etapa é marcada sozinha */
+.etapa-status {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--verde-claro);
+  color: var(--verde);
+  font-weight: 600;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .estudo-page {
+    padding: 20px 16px 32px;
+  }
+
+  .abas a {
+    padding: 12px 4px;
+    font-size: 14px;
+  }
+
+  .aba-conteudo {
+    padding: 20px 16px 24px;
+  }
+
+  .estudo-acoes .button,
+  .ex-acoes .button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .video-info {
+    flex-direction: column;
+  }
+
+  .video-play {
+    width: 56px;
+    height: 56px;
+  }
+}

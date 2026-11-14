@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/conteudos.css">
+  <title>Gerenciar materiais | PontoEdu</title>
+</head>
+
+<body data-pagina="admin-materiais">
+  <header class="site-header">
+    <!-- Menu sem JavaScript: o ☰ é o label de um checkbox escondido (estilo em assets/css/base.css) -->
+    <input class="menu-toggle" id="menu-toggle" type="checkbox" />
+    <label class="menu-button" for="menu-toggle">
+      <span class="visually-hidden">Abrir ou fechar o menu</span>
+      <span class="icon-open"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor"
+          stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+          <line x1="3" x2="21" y1="6" y2="6"></line>
+          <line x1="3" x2="21" y1="12" y2="12"></line>
+          <line x1="3" x2="21" y1="18" y2="18"></line>
+        </svg></span>
+      <span class="icon-close"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor"
+          stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20">
+          <line x1="18" x2="6" y1="6" y2="18"></line>
+          <line x1="6" x2="18" y1="6" y2="18"></line>
+        </svg></span>
+    </label>
+    <a aria-label="PontoEdu — página inicial" class="brand" href="materias-adm.html">PontoEdu</a>
+    <section aria-label="Usuário conectado" class="user-card">
+      <span aria-hidden="true" class="user-avatar">AD</span>
+      <div>
+        <p class="user-name">Administrador</p>
+        <p class="user-school">PontoEdu</p>
+      </div>
+    </section>
+  </header>
+  <nav aria-labelledby="main-nav-title" class="main-nav">
+    <h2 class="main-nav-title" id="main-nav-title">ADMINISTRAÇÃO</h2>
+    <ul>
+      <li><a aria-current="page" href="materias-adm.html"><svg aria-hidden="true" fill="none" height="18"
+            stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"
+            width="18">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>Matérias</a></li>
+      <li><a href="criar_exercicios.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" x2="12" y1="18" y2="12"></line>
+            <line x1="9" x2="15" y1="15" y2="15"></line>
+          </svg>Criar exercício</a></li>
+      <li><a href="criar_simulados.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+            <rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect>
+            <line x1="9" x2="15" y1="12" y2="12"></line>
+            <line x1="9" x2="13" y1="16" y2="16"></line>
+          </svg>Criar simulado</a></li>
+      <li><a href="verifica_redacao.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+            <polyline points="9 11 12 14 22 4"></polyline>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>Verificar redações</a></li>
+    </ul>
+    <ul>
+      <li><a href="login.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" x2="9" y1="12" y2="12"></line>
+          </svg>Sair</a></li>
+    </ul>
+  </nav>
+  <label class="menu-overlay" for="menu-toggle"><span class="visually-hidden">Fechar o menu</span></label>
+  <main class="container pd-panel">
+    <p id="pd-mensagem" class="pd-mensagem" role="status" aria-live="polite" hidden></p>
+    <section class="pd-topo" data-requer-registro>
+      <div>
+        <a href="materias-adm.html" class="link-voltar" id="voltar-materia">⤾ Voltar à matéria</a>
+        <p class="pd-caminho" id="trilha-modulo"></p>
+        <h2 id="nome-modulo">Materiais do módulo</h2>
+        <p class="pd-descricao" id="descricao-modulo"></p>
+      </div>
+      <a href="#" class="botao pd-botao" id="adicionar-material">+ Adicionar material</a>
+    </section>
+    <h3 data-requer-registro>Materiais cadastrados</h3>
+    <div id="lista-materiais" class="pd-lista" data-requer-registro></div>
+  </main>
+  <footer>
+    © 2026 PontoEdu. Todos os direitos reservados.
+  </footer>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/seguranca-adm.js"></script>
+  <script src="assets/js/conteudos-storage.js"></script>
+  <script src="assets/js/conteudos-ui.js"></script>
+</body>
+
+</html>

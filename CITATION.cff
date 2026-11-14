@@ -1,0 +1,51 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+
+title: Nome do projeto
+
+authors:
+  - family-names: Sobrenome do integrante 1
+    given-names: Nome do integrante 1
+
+  - family-names: Sobrenome do integrante 2
+    given-names: Nome do integrante 2
+
+  - family-names: Sobrenome do integrante 3
+    given-names: Nome do integrante 3
+
+  - family-names: Sobrenome do integrante 4
+    given-names: Nome do integrante 4
+
+  - family-names: Sobrenome do integrante 5
+    given-names: Nome do integrante 5
+
+  - family-names: Sobrenome do integrante 6
+    given-names: Nome do integrante 6
+
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Sobrenome do professor 1
+    given-names: Nome do professor 1
+
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Sobrenome do professor 2
+    given-names: Nome do professor 2
+
+  - name-suffix: Professor
+    affiliation: PUC Minas
+    family-names: Sobrenome do professor 3
+    given-names: Nome do professor 3
+
+keywords:
+  - Palavra-chave 1
+  - Palavra-chave 2
+  - Palavra-chave 3
+  - Palavra-chave 4
+  - Palavra-chave 5
+
+repository-code: URL do repositório GitHub
+
+license: CC-BY-4.0
+version: 1.0.0
+date-released: AAAA-MM-DD

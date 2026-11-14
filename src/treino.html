@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PontoEdu — simulados no modelo ENEM com análise de desempenho.">
+  <title>Treino — Simulado ENEM — Setembro 2026 | PontoEdu</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/simulado-style.css">
+</head>
+<body>
+  <header class="exam-header">
+    <div class="exam-header-text">
+      <h1>Simulado ENEM — Setembro 2026</h1>
+    </div>
+
+    <a href="simulados.html" class="exit-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair do simulado</a>
+
+    <p class="timer mode-tag">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Modo treino<span class="mode-extra"> · sem tempo</span>
+    </p>
+  </header>
+
+  <main>
+    <!-- Treino: mesma estrutura da prova (prova.html), sem cronômetro e com correção na hora:
+         • a alternativa certa de cada questão tem a classe "is-answer";
+         • ao marcar uma alternativa, o CSS (:has) pinta a certa de verde, a errada de vermelho,
+           mostra a explicação e trava as outras alternativas da questão;
+         • "Marcar para revisar", "Riscar" e a folha de respostas funcionam como na prova (prova.html). -->
+    <form class="exam-form is-training" action="resultado.html" method="get" aria-labelledby="exam-title">
+      <h2 class="visually-hidden" id="exam-title">Questões do Simulado ENEM — Setembro 2026</h2>
+
+      <nav class="question-nav" aria-label="Ir para a questão">
+        <ol>
+            <li><a href="#q1" aria-label="Questão 1"><span class="number">1</span><span class="done-mark" aria-hidden="true">■</span></a></li>
+            <li><a href="#q2" aria-label="Questão 2"><span class="number">2</span><span class="done-mark" aria-hidden="true">■</span></a></li>
+            <li><a href="#q3" aria-label="Questão 3"><span class="number">3</span><span class="done-mark" aria-hidden="true">■</span></a></li>
+            <li><a href="#q4" aria-label="Questão 4"><span class="number">4</span><span class="done-mark" aria-hidden="true">■</span></a></li>
+            <li><a href="#q5" aria-label="Questão 5"><span class="number">5</span><span class="done-mark" aria-hidden="true">■</span></a></li>
+        </ol>
+        <ul class="legend" aria-label="Legenda">
+          <li class="legend-done">respondida</li>
+          <li class="legend-mark">marcada</li>
+          <li class="legend-blank">em branco</li>
+        </ul>
+      </nav>
+
+        <section class="question" id="q1" aria-labelledby="q1-text">
+          <article class="card question-card">
+            <header>
+              <p class="question-number">Questão 1 de 5</p>
+              <p class="question-area">Matemática</p>
+              <h2 class="question-text" id="q1-text">Uma empresa produziu 2.400 peças, das quais 15% foram descartadas por defeito. Quantas peças foram aprovadas?</h2>
+            </header>
+            <fieldset class="options" aria-labelledby="q1-text">
+              <legend class="visually-hidden">Alternativas da questão 1</legend>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q1" value="A">
+                  <span class="option-letter" aria-hidden="true">A</span>
+                  <span class="visually-hidden">Alternativa A:</span>
+                  <span class="option-text">360 peças</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r1" value="A">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa A</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa A (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q1" value="B">
+                  <span class="option-letter" aria-hidden="true">B</span>
+                  <span class="visually-hidden">Alternativa B:</span>
+                  <span class="option-text">1.800 peças</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r1" value="B">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa B</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa B (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option is-answer">
+                  <input type="radio" name="q1" value="C">
+                  <span class="option-letter" aria-hidden="true">C</span>
+                  <span class="visually-hidden">Alternativa C:</span>
+                  <span class="option-text">2.040 peças</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r1" value="C">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa C</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa C (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q1" value="D">
+                  <span class="option-letter" aria-hidden="true">D</span>
+                  <span class="visually-hidden">Alternativa D:</span>
+                  <span class="option-text">2.160 peças</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r1" value="D">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa D</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa D (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q1" value="E">
+                  <span class="option-letter" aria-hidden="true">E</span>
+                  <span class="visually-hidden">Alternativa E:</span>
+                  <span class="option-text">2.360 peças</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r1" value="E">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa E</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa E (clique para desfazer)</span></span>
+                </label>
+              </div>
+            </fieldset>
+            <section class="feedback" aria-live="polite">
+              <p class="feedback-result is-correct"><span aria-hidden="true">✓</span> Você acertou!</p>
+              <p class="feedback-result is-wrong"><span aria-hidden="true">✗</span> Resposta incorreta. Gabarito: C</p>
+              <section class="explanation" aria-label="Explicação da questão 1">
+                <h3>Explicação</h3>
+                <p>15% de 2.400 = 360 peças descartadas. 2.400 − 360 = 2.040 peças aprovadas.</p>
+              </section>
+            </section>
+          </article>
+
+          <nav class="question-pager" aria-label="Navegação da questão 1">
+            <a class="button button-outline" aria-disabled="true" role="link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Anterior</a>
+            <label class="review">
+              <input type="checkbox" id="rev1" name="rev1" value="1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span class="review-off">Marcar para revisar</span>
+              <span class="review-on">Marcada para revisar</span>
+            </label>
+            <a href="#q2" class="button button-outline">Próxima<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+          </nav>
+        </section>
+        <section class="question" id="q2" aria-labelledby="q2-text">
+          <article class="card question-card">
+            <header>
+              <p class="question-number">Questão 2 de 5</p>
+              <p class="question-area">Linguagens</p>
+              <h2 class="question-text" id="q2-text">Qual é o argumento central do trecho: “A globalização aprofundou desigualdades ao concentrar capital em poucos países”?</h2>
+            </header>
+            <fieldset class="options" aria-labelledby="q2-text">
+              <legend class="visually-hidden">Alternativas da questão 2</legend>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q2" value="A">
+                  <span class="option-letter" aria-hidden="true">A</span>
+                  <span class="visually-hidden">Alternativa A:</span>
+                  <span class="option-text">A globalização beneficia igualmente todos os países</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r2" value="A">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa A</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa A (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q2" value="B">
+                  <span class="option-letter" aria-hidden="true">B</span>
+                  <span class="visually-hidden">Alternativa B:</span>
+                  <span class="option-text">A concentração de capital é um fenômeno recente</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r2" value="B">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa B</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa B (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option is-answer">
+                  <input type="radio" name="q2" value="C">
+                  <span class="option-letter" aria-hidden="true">C</span>
+                  <span class="visually-hidden">Alternativa C:</span>
+                  <span class="option-text">A globalização intensificou disparidades econômicas</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r2" value="C">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa C</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa C (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q2" value="D">
+                  <span class="option-letter" aria-hidden="true">D</span>
+                  <span class="visually-hidden">Alternativa D:</span>
+                  <span class="option-text">Os países pobres se beneficiam da globalização</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r2" value="D">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa D</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa D (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q2" value="E">
+                  <span class="option-letter" aria-hidden="true">E</span>
+                  <span class="visually-hidden">Alternativa E:</span>
+                  <span class="option-text">O capital é distribuído de forma justa globalmente</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r2" value="E">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa E</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa E (clique para desfazer)</span></span>
+                </label>
+              </div>
+            </fieldset>
+            <section class="feedback" aria-live="polite">
+              <p class="feedback-result is-correct"><span aria-hidden="true">✓</span> Você acertou!</p>
+              <p class="feedback-result is-wrong"><span aria-hidden="true">✗</span> Resposta incorreta. Gabarito: C</p>
+              <section class="explanation" aria-label="Explicação da questão 2">
+                <h3>Explicação</h3>
+                <p>O trecho afirma que a globalização aprofundou desigualdades ao concentrar capital. A alternativa C reflete diretamente essa ideia central.</p>
+              </section>
+            </section>
+          </article>
+
+          <nav class="question-pager" aria-label="Navegação da questão 2">
+            <a href="#q1" class="button button-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Anterior</a>
+            <label class="review">
+              <input type="checkbox" id="rev2" name="rev2" value="1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span class="review-off">Marcar para revisar</span>
+              <span class="review-on">Marcada para revisar</span>
+            </label>
+            <a href="#q3" class="button button-outline">Próxima<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+          </nav>
+        </section>
+        <section class="question" id="q3" aria-labelledby="q3-text">
+          <article class="card question-card">
+            <header>
+              <p class="question-number">Questão 3 de 5</p>
+              <p class="question-area">Ciências Humanas</p>
+              <h2 class="question-text" id="q3-text">A Proclamação da República no Brasil, em 1889, foi resultado direto de:</h2>
+            </header>
+            <fieldset class="options" aria-labelledby="q3-text">
+              <legend class="visually-hidden">Alternativas da questão 3</legend>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q3" value="A">
+                  <span class="option-letter" aria-hidden="true">A</span>
+                  <span class="visually-hidden">Alternativa A:</span>
+                  <span class="option-text">Uma revolução popular liderada por operários urbanos</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r3" value="A">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa A</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa A (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option is-answer">
+                  <input type="radio" name="q3" value="B">
+                  <span class="option-letter" aria-hidden="true">B</span>
+                  <span class="visually-hidden">Alternativa B:</span>
+                  <span class="option-text">Um movimento militar com apoio da elite cafeicultora</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r3" value="B">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa B</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa B (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q3" value="C">
+                  <span class="option-letter" aria-hidden="true">C</span>
+                  <span class="visually-hidden">Alternativa C:</span>
+                  <span class="option-text">Uma invasão estrangeira que derrubou o Império</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r3" value="C">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa C</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa C (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q3" value="D">
+                  <span class="option-letter" aria-hidden="true">D</span>
+                  <span class="visually-hidden">Alternativa D:</span>
+                  <span class="option-text">Uma eleição que escolheu o primeiro presidente</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r3" value="D">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa D</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa D (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q3" value="E">
+                  <span class="option-letter" aria-hidden="true">E</span>
+                  <span class="visually-hidden">Alternativa E:</span>
+                  <span class="option-text">Um golpe financiado exclusivamente pelo clero</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r3" value="E">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa E</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa E (clique para desfazer)</span></span>
+                </label>
+              </div>
+            </fieldset>
+            <section class="feedback" aria-live="polite">
+              <p class="feedback-result is-correct"><span aria-hidden="true">✓</span> Você acertou!</p>
+              <p class="feedback-result is-wrong"><span aria-hidden="true">✗</span> Resposta incorreta. Gabarito: B</p>
+              <section class="explanation" aria-label="Explicação da questão 3">
+                <h3>Explicação</h3>
+                <p>A Proclamação da República resultou de um movimento militar (liderado por Deodoro da Fonseca) com o apoio da elite cafeicultora paulista, insatisfeita com o regime imperial.</p>
+              </section>
+            </section>
+          </article>
+
+          <nav class="question-pager" aria-label="Navegação da questão 3">
+            <a href="#q2" class="button button-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Anterior</a>
+            <label class="review">
+              <input type="checkbox" id="rev3" name="rev3" value="1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span class="review-off">Marcar para revisar</span>
+              <span class="review-on">Marcada para revisar</span>
+            </label>
+            <a href="#q4" class="button button-outline">Próxima<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+          </nav>
+        </section>
+        <section class="question" id="q4" aria-labelledby="q4-text">
+          <article class="card question-card">
+            <header>
+              <p class="question-number">Questão 4 de 5</p>
+              <p class="question-area">Ciências Humanas</p>
+              <h2 class="question-text" id="q4-text">Sobre o processo de industrialização no Brasil durante o governo Vargas (1930-1945), é correto afirmar que:</h2>
+            </header>
+            <fieldset class="options" aria-labelledby="q4-text">
+              <legend class="visually-hidden">Alternativas da questão 4</legend>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q4" value="A">
+                  <span class="option-letter" aria-hidden="true">A</span>
+                  <span class="visually-hidden">Alternativa A:</span>
+                  <span class="option-text">Ocorreu de forma espontânea sem participação do Estado</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r4" value="A">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa A</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa A (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q4" value="B">
+                  <span class="option-letter" aria-hidden="true">B</span>
+                  <span class="visually-hidden">Alternativa B:</span>
+                  <span class="option-text">Foi liderada pelo capital estrangeiro exclusivamente</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r4" value="B">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa B</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa B (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option is-answer">
+                  <input type="radio" name="q4" value="C">
+                  <span class="option-letter" aria-hidden="true">C</span>
+                  <span class="visually-hidden">Alternativa C:</span>
+                  <span class="option-text">O Estado atuou como indutor do desenvolvimento industrial</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r4" value="C">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa C</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa C (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q4" value="D">
+                  <span class="option-letter" aria-hidden="true">D</span>
+                  <span class="visually-hidden">Alternativa D:</span>
+                  <span class="option-text">Restringiu-se à região Sul do país</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r4" value="D">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa D</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa D (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q4" value="E">
+                  <span class="option-letter" aria-hidden="true">E</span>
+                  <span class="visually-hidden">Alternativa E:</span>
+                  <span class="option-text">Foi interrompida pela Segunda Guerra Mundial</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r4" value="E">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa E</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa E (clique para desfazer)</span></span>
+                </label>
+              </div>
+            </fieldset>
+            <section class="feedback" aria-live="polite">
+              <p class="feedback-result is-correct"><span aria-hidden="true">✓</span> Você acertou!</p>
+              <p class="feedback-result is-wrong"><span aria-hidden="true">✗</span> Resposta incorreta. Gabarito: C</p>
+              <section class="explanation" aria-label="Explicação da questão 4">
+                <h3>Explicação</h3>
+                <p>O Estado varguista atuou de forma decisiva como indutor do desenvolvimento industrial, criando empresas estatais como a CSN e a Petrobras (cujos estudos foram iniciados no período).</p>
+              </section>
+            </section>
+          </article>
+
+          <nav class="question-pager" aria-label="Navegação da questão 4">
+            <a href="#q3" class="button button-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Anterior</a>
+            <label class="review">
+              <input type="checkbox" id="rev4" name="rev4" value="1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span class="review-off">Marcar para revisar</span>
+              <span class="review-on">Marcada para revisar</span>
+            </label>
+            <a href="#q5" class="button button-outline">Próxima<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></a>
+          </nav>
+        </section>
+        <section class="question" id="q5" aria-labelledby="q5-text">
+          <article class="card question-card">
+            <header>
+              <p class="question-number">Questão 5 de 5</p>
+              <p class="question-area">Ciências da Natureza</p>
+              <h2 class="question-text" id="q5-text">A fotossíntese é o processo pelo qual as plantas produzem glicose. Qual das alternativas descreve corretamente os reagentes desse processo?</h2>
+            </header>
+            <fieldset class="options" aria-labelledby="q5-text">
+              <legend class="visually-hidden">Alternativas da questão 5</legend>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q5" value="A">
+                  <span class="option-letter" aria-hidden="true">A</span>
+                  <span class="visually-hidden">Alternativa A:</span>
+                  <span class="option-text">Glicose e oxigênio</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r5" value="A">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa A</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa A (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option is-answer">
+                  <input type="radio" name="q5" value="B">
+                  <span class="option-letter" aria-hidden="true">B</span>
+                  <span class="visually-hidden">Alternativa B:</span>
+                  <span class="option-text">CO₂, água e luz solar</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r5" value="B">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa B</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa B (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q5" value="C">
+                  <span class="option-letter" aria-hidden="true">C</span>
+                  <span class="visually-hidden">Alternativa C:</span>
+                  <span class="option-text">Nitrogênio e CO₂</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r5" value="C">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa C</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa C (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q5" value="D">
+                  <span class="option-letter" aria-hidden="true">D</span>
+                  <span class="visually-hidden">Alternativa D:</span>
+                  <span class="option-text">Água e glicose</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r5" value="D">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa D</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa D (clique para desfazer)</span></span>
+                </label>
+              </div>
+              <div class="option-row">
+                <label class="option">
+                  <input type="radio" name="q5" value="E">
+                  <span class="option-letter" aria-hidden="true">E</span>
+                  <span class="visually-hidden">Alternativa E:</span>
+                  <span class="option-text">O₂ e CO₂</span>
+                </label>
+                <label class="strike">
+                  <input type="checkbox" name="r5" value="E">
+                  <span class="strike-off">Riscar<span class="visually-hidden"> alternativa E</span></span>
+                  <span class="strike-on">Riscada<span class="visually-hidden"> alternativa E (clique para desfazer)</span></span>
+                </label>
+              </div>
+            </fieldset>
+            <section class="feedback" aria-live="polite">
+              <p class="feedback-result is-correct"><span aria-hidden="true">✓</span> Você acertou!</p>
+              <p class="feedback-result is-wrong"><span aria-hidden="true">✗</span> Resposta incorreta. Gabarito: B</p>
+              <section class="explanation" aria-label="Explicação da questão 5">
+                <h3>Explicação</h3>
+                <p>Na fotossíntese, as plantas utilizam CO₂ (dióxido de carbono), água (H₂O) e energia luminosa para produzir glicose e liberar oxigênio. Portanto, os reagentes são CO₂, água e luz solar.</p>
+              </section>
+            </section>
+          </article>
+
+          <nav class="question-pager" aria-label="Navegação da questão 5">
+            <a href="#q4" class="button button-outline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Anterior</a>
+            <label class="review">
+              <input type="checkbox" id="rev5" name="rev5" value="1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span class="review-off">Marcar para revisar</span>
+              <span class="review-on">Marcada para revisar</span>
+            </label>
+            <a href="#finalizar" class="button button-primary">Finalizar simulado<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></a>
+          </nav>
+
+          <section class="finish-dialog" id="finalizar" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+            <div class="finish-dialog-box">
+              <h2 id="finish-title">Finalizar simulado?</h2>
+              <p class="pending-warning" role="alert">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span class="warn-text">
+                  <strong>Antes de entregar:</strong>
+                  <span class="warn-line warn-blank">Questões em branco: <output class="out-blank"></output></span>
+                  <span class="warn-line warn-rev">Marcadas para revisar: <output class="out-rev"></output></span>
+                </span>
+              </p>
+              <p class="finish-ok"><span aria-hidden="true">✓</span> Tudo respondido e nada marcado para revisão.</p>
+              <section class="answer-sheet" aria-labelledby="sheet-title">
+                <h3 id="sheet-title">Folha de respostas</h3>
+                <ol class="sheet-grid">
+                  <li class="sheet-item s1"><span class="sheet-n">Q1</span><span class="sheet-a"><span class="visually-hidden">Resposta da questão 1</span></span></li>
+                  <li class="sheet-item s2"><span class="sheet-n">Q2</span><span class="sheet-a"><span class="visually-hidden">Resposta da questão 2</span></span></li>
+                  <li class="sheet-item s3"><span class="sheet-n">Q3</span><span class="sheet-a"><span class="visually-hidden">Resposta da questão 3</span></span></li>
+                  <li class="sheet-item s4"><span class="sheet-n">Q4</span><span class="sheet-a"><span class="visually-hidden">Resposta da questão 4</span></span></li>
+                  <li class="sheet-item s5"><span class="sheet-n">Q5</span><span class="sheet-a"><span class="visually-hidden">Resposta da questão 5</span></span></li>
+                </ol>
+              </section>
+              <p class="finish-note">Após finalizar, não será possível alterar suas respostas.</p>
+              <footer class="finish-actions">
+                <a href="#q5" class="cancel">Continuar prova</a>
+                <a href="#resultado" class="confirm">Finalizar</a>
+              </footer>
+            </div>
+          </section>
+        </section>
+
+      <!-- Resultado calculado só com CSS (sem JavaScript):
+           • "Finalizar" é o link #resultado: a mesma página passa a mostrar esta seção;
+           • cada questão certa marcada liga uma variável (--q1 … --q5) com :has();
+           • acertos, nota, áreas, nota estimada e comparação são contas (calc) feitas com essas variáveis;
+           • o resultado só existe enquanto esta página estiver aberta: o CSS não guarda nada entre páginas. -->
+      <section class="result-view" id="resultado" aria-labelledby="result-title">
+        <nav class="back-nav" aria-label="Voltar">
+          <a href="simulados.html" class="text-link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>Voltar aos simulados</a>
+        </nav>
+
+        <section class="card result-summary" aria-labelledby="result-title">
+          <header class="result-summary-heading">
+            <span class="result-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+            <div>
+              <h1 id="result-title">Resultado do Simulado</h1>
+              <p>Simulado ENEM — Setembro 2026 · <span class="out out-acertos"></span> de 5 questões corretas</p>
+            </div>
+          </header>
+          <p class="result-score">
+            <data class="out out-nota"></data>
+            <span>/ 1000 pontos</span>
+          </p>
+        </section>
+
+        <section aria-labelledby="areas-title">
+          <h2 class="section-heading" id="areas-title">Desempenho por área e assunto</h2>
+          <ul class="area-list">
+            <li class="card area-item linguagens">
+              <header>
+                <h3>Linguagens e Códigos</h3>
+                <p><span class="visually-hidden">Acertos: </span><data class="out out-lin">/1</data></p>
+              </header>
+              <div class="bar"><span style="width: calc(var(--lin) * 100%)"></span></div>
+              <p><span class="out out-lin-pct"></span> aproveitamento</p>
+              <ul class="topic-list" aria-label="Assuntos de Linguagens">
+                <li class="topic t2"><span>Interpretação de texto</span><span class="topic-mark"></span></li>
+              </ul>
+            </li>
+            <li class="card area-item humanas">
+              <header>
+                <h3>Ciências Humanas</h3>
+                <p><span class="visually-hidden">Acertos: </span><data class="out out-hum">/2</data></p>
+              </header>
+              <div class="bar"><span style="width: calc(var(--hum) * 50%)"></span></div>
+              <p><span class="out out-hum-pct"></span> aproveitamento</p>
+              <ul class="topic-list" aria-label="Assuntos de Ciências Humanas">
+                <li class="topic t3"><span>Proclamação da República</span><span class="topic-mark"></span></li>
+                <li class="topic t4"><span>Era Vargas</span><span class="topic-mark"></span></li>
+              </ul>
+            </li>
+            <li class="card area-item natureza">
+              <header>
+                <h3>Ciências da Natureza</h3>
+                <p><span class="visually-hidden">Acertos: </span><data class="out out-nat">/1</data></p>
+              </header>
+              <div class="bar"><span style="width: calc(var(--nat) * 100%)"></span></div>
+              <p><span class="out out-nat-pct"></span> aproveitamento</p>
+              <ul class="topic-list" aria-label="Assuntos de Ciências da Natureza">
+                <li class="topic t5"><span>Fotossíntese</span><span class="topic-mark"></span></li>
+              </ul>
+            </li>
+            <li class="card area-item matematica">
+              <header>
+                <h3>Matemática</h3>
+                <p><span class="visually-hidden">Acertos: </span><data class="out out-mat">/1</data></p>
+              </header>
+              <div class="bar"><span style="width: calc(var(--mat) * 100%)"></span></div>
+              <p><span class="out out-mat-pct"></span> aproveitamento</p>
+              <ul class="topic-list" aria-label="Assuntos de Matemática">
+                <li class="topic t1"><span>Porcentagem</span><span class="topic-mark"></span></li>
+              </ul>
+            </li>
+          </ul>
+        </section>
+
+        <!-- A média da turma é um valor de exemplo escrito aqui (3 de 5 = 600 pontos);
+             com dados reais ela viria de um servidor. -->
+        <section class="card compare" aria-labelledby="compare-title">
+          <h2 class="section-heading" id="compare-title">Comparação com a turma</h2>
+          <div class="compare-row">
+            <p>Você <strong><span class="out out-nota"></span> pts</strong></p>
+            <div class="bar bar-you"><span style="width: calc(var(--nota) / 10 * 1%)"></span></div>
+          </div>
+          <div class="compare-row">
+            <p>Média da turma <strong>600 pts</strong></p>
+            <div class="bar bar-avg"><span style="width: 60%"></span></div>
+          </div>
+          <p class="compare-msg msg-acima">Você está acima da média da turma neste simulado.</p>
+          <p class="compare-msg msg-media">Você está na média da turma neste simulado.</p>
+          <p class="compare-msg msg-abaixo">Você está abaixo da média da turma. Veja as questões que errou abaixo.</p>
+        </section>
+
+        <section class="card tri" aria-labelledby="tri-title">
+          <h2 class="section-heading" id="tri-title">Nota estimada (estilo TRI)</h2>
+          <p class="tri-score"><data class="out out-tri"></data><span>numa escala de 300 a 900</span></p>
+          <details>
+            <summary>Como o ENEM calcula a nota?</summary>
+            <p>O ENEM usa a Teoria de Resposta ao Item (TRI). Em vez de só contar acertos, ela olha <strong>quais</strong> questões você acertou: acertar uma questão difícil vale mais que acertar uma fácil.</p>
+            <p>Também compara seu padrão de respostas: acertar as difíceis e errar as fáceis parece "chute" e pode baixar a nota. Por isso duas pessoas com o mesmo número de acertos podem ter notas diferentes.</p>
+            <p>Aqui usamos uma <strong>estimativa simplificada</strong>: cada questão tem um peso pela dificuldade (Q1 fácil, Q2 e Q3 médias, Q4 e Q5 difíceis), a partir de 300 pontos. A nota oficial usa parâmetros que só o Inep conhece.</p>
+          </details>
+        </section>
+
+        <section class="card retry" aria-labelledby="retry-title">
+          <h2 class="section-heading" id="retry-title">Refazer só as erradas</h2>
+          <p class="retry-none">Você acertou todas as questões. Não há nada para refazer.</p>
+          <ul class="retry-list">
+            <li class="retry-1"><span class="rq rq1"></span><span class="retry-text">Questão 1 · Matemática</span><a href="treino.html#q1" class="text-link">Refazer</a></li>
+            <li class="retry-2"><span class="rq rq2"></span><span class="retry-text">Questão 2 · Linguagens</span><a href="treino.html#q2" class="text-link">Refazer</a></li>
+            <li class="retry-3"><span class="rq rq3"></span><span class="retry-text">Questão 3 · Ciências Humanas</span><a href="treino.html#q3" class="text-link">Refazer</a></li>
+            <li class="retry-4"><span class="rq rq4"></span><span class="retry-text">Questão 4 · Ciências Humanas</span><a href="treino.html#q4" class="text-link">Refazer</a></li>
+            <li class="retry-5"><span class="rq rq5"></span><span class="retry-text">Questão 5 · Ciências da Natureza</span><a href="treino.html#q5" class="text-link">Refazer</a></li>
+          </ul>
+          <p class="retry-hint">Cada link abre a questão no modo treino, com a resposta e a explicação.</p>
+        </section>
+
+        <nav class="result-actions" aria-label="Ações do resultado">
+          <a href="treino.html" class="button button-outline">Refazer simulado</a>
+          <a href="gabarito.html" class="button button-primary">Ver gabarito</a>
+        </nav>
+      </section>
+
+      <!-- Aparece no cabeçalho; fica aqui para os contadores CSS já terem contado as respostas -->
+      <p class="answered-status" aria-live="polite"><output></output> de 5 respondidas</p>
+    </form>
+  </main>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

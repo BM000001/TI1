@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="assets/css/base.css" rel="stylesheet"/>
+<link href="assets/css/exercicios.css" rel="stylesheet"/>
+<title>Criar Exercício</title>
+<link href="assets/css/pontoedu-local.css" rel="stylesheet"/></head>
+<body>
+<header class="site-header">
+<!-- Menu sem JavaScript: o ☰ é o label de um checkbox escondido (estilo em assets/css/base.css) -->
+<input class="menu-toggle" id="menu-toggle" type="checkbox"/>
+<label class="menu-button" for="menu-toggle">
+<span class="visually-hidden">Abrir ou fechar o menu</span>
+<span class="icon-open"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg></span>
+<span class="icon-close"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><line x1="18" x2="6" y1="6" y2="18"></line><line x1="6" x2="18" y1="6" y2="18"></line></svg></span>
+</label>
+<a aria-label="PontoEdu — página inicial" class="brand" href="materias-adm.html">PontoEdu</a>
+<section aria-label="Usuário conectado" class="user-card">
+<span aria-hidden="true" class="user-avatar">AD</span>
+<div>
+<p class="user-name">Administrador</p>
+<p class="user-school">PontoEdu</p>
+</div>
+</section>
+</header>
+<nav aria-labelledby="main-nav-title" class="main-nav">
+<h2 class="main-nav-title" id="main-nav-title">ADMINISTRAÇÃO</h2>
+<ul>
+<li><a href="materias-adm.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>Matérias</a></li>
+<li><a aria-current="page" href="criar_exercicios.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" x2="12" y1="18" y2="12"></line><line x1="9" x2="15" y1="15" y2="15"></line></svg>Criar exercício</a></li>
+<li><a href="criar_simulados.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect height="4" rx="1" ry="1" width="8" x="8" y="2"></rect><line x1="9" x2="15" y1="12" y2="12"></line><line x1="9" x2="13" y1="16" y2="16"></line></svg>Criar simulado</a></li>
+<li><a href="verifica_redacao.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>Verificar redações</a></li>
+</ul>
+<ul>
+<li><a href="login.html"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>Sair</a></li>
+</ul>
+</nav>
+<label class="menu-overlay" for="menu-toggle"><span class="visually-hidden">Fechar o menu</span></label>
+<main>
+<div class="header-titulo">
+<h1>Criar Exercício</h1>
+<a href="materias-adm.html">Voltar</a>
+</div>
+<form id="form-questao">
+<label for="materia">Materia:</label>
+<select id="materia" name="materia" required="">
+<option value="">Selecione uma materia</option>
+<option value="matematica">Matemática</option>
+<option value="portugues">Língua Portuguesa</option>
+<option value="historia">História</option>
+<option value="biologia">Biologia</option>
+<option value="fisica">Física</option>
+<option value="geografia">Geografia</option>
+</select><br/>
+<label for="produto">Produto:</label>
+<select disabled="" id="produto" name="produto" required="">
+<option value="">Selecione o conteúdo</option>
+</select><br/><br/>
+<label for="enunciado">Enunciado:</label>
+<input id="enunciado" name="enunciado" placeholder="Digite o enunciado do exercício" required="" type="text"/><br/><br/>
+<label for="resposta">Resposta A:</label>
+<input id="resposta" name="resposta" placeholder="Digite a resposta A" required="" type="text"/><br/>
+<label for="respostaB">Resposta B:</label>
+<input id="respostaB" name="respostaB" placeholder="Digite a resposta B" required="" type="text"/><br/>
+<label for="respostaC">Resposta C:</label>
+<input id="respostaC" name="respostaC" placeholder="Digite a resposta C" required="" type="text"/><br/>
+<label for="respostaD">Resposta D:</label>
+<input id="respostaD" name="respostaD" placeholder="Digite a resposta D" required="" type="text"/><br/>
+<div class="selecao-correta" style="margin-top: 20px;">
+<p><strong>Qual das alternativas acima é a correta?</strong></p>
+<input id="corretaA" name="alternativa_correta" required="" type="radio" value="A"/>
+<label for="corretaA">Alternativa A</label>
+<input id="corretaB" name="alternativa_correta" type="radio" value="B"/>
+<label for="corretaB">Alternativa B</label>
+<input id="corretaC" name="alternativa_correta" type="radio" value="C"/>
+<label for="corretaC">Alternativa C</label>
+<input id="corretaD" name="alternativa_correta" type="radio" value="D"/>
+<label for="corretaD">Alternativa D</label>
+</div><br/>
+<input type="submit" value="Salvar questão"/>
+<p id="pontoedu-status" role="status"></p></form><section class="pontoedu-painel" id="questoes-cadastradas"><h2>Questões cadastradas</h2></section>
+</main>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/criar_exercicios.js"></script>
+<script src="assets/js/pontoedu-local.js"></script><script src="assets/js/pontoedu-admin.js"></script></body>
+</html>

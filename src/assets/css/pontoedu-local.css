@@ -1,0 +1,20 @@
+/* Complementos para o fluxo local, sem substituir a identidade visual PontoEdu. */
+.pontoedu-painel {margin-top:24px;border-top:1px solid #ddd;padding-top:16px}
+.pontoedu-linha{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid #e6e7ec;padding:9px 0}
+.pontoedu-excluir{cursor:pointer;border:1px solid #d4d4df;border-radius:8px;background:white;padding:8px}
+#pontoedu-status{margin:12px 0;color:#334155;font-weight:600}
+#pontoedu-status[data-erro="true"]{color:#991b1b}
+.pontoedu-filtro {display:flex;align-items:center;gap:12px;margin:18px 0}
+.pontoedu-filtro select{padding:9px;border:1px solid #adb5bd;border-radius:8px;max-width:100%}
+.pontoedu-form-questoes, #form-prova {display:grid;gap:16px;max-width:840px}
+.pontoedu-questao{min-width:0;margin:0;padding:18px;border:1px solid #e2e8f0;border-radius:12px;background:white}
+.pontoedu-questao legend{font-size:1rem;font-weight:650;padding:0 6px}
+.pontoedu-alternativa{display:flex;gap:10px;align-items:start;padding:9px 4px;cursor:pointer;font-size:15px}
+.pontoedu-alternativa input{margin-top:3px;accent-color:#6c3fb8}
+.pontoedu-gabarito{display:grid;gap:16px;list-style:decimal;margin:18px 0;padding-left:24px}
+.pontoedu-resultado-item{border:1px solid #e2e8f0;border-radius:12px;background:white;padding:16px}
+.pontoedu-prova{width:min(900px,calc(100% - 32px));margin:24px auto}
+.pontoedu-tempo{font-weight:700;margin:16px 0;color:#783a9d}
+#resultado-prova[hidden], #form-prova[hidden] {display:none}
+#simulados-locais .exam-card{padding:20px}
+#simulados-locais .exam-card > p{margin:12px 0}

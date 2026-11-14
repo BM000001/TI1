@@ -1,0 +1,172 @@
+* {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-sizing: border-box;
+}
+
+html { 
+    font-family: var(--fonte); 
+}
+
+body { 
+    color: #1f2937; 
+    background: #ffffff; 
+}
+ 
+h1 {
+    padding: 12px;
+}
+
+p {
+    padding: 12px;
+}
+
+.wrapper {
+    margin-right: auto;
+    margin-left:  auto;
+    max-width: 960px;
+    padding-right: 10px;
+    padding-left:  10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  background-color: #f5f7fb;
+  color: #1f2937;
+}
+
+.container {
+  width: 90%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+.voltar {
+  color: var(--roxo);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.voltar:hover,
+.voltar:focus {
+  text-decoration: underline;
+}
+
+.resultado {
+  margin-top: 16px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.resultado h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.nota strong {
+  font-size: 40px;
+  color: var(--roxo);
+}
+
+.titulo-areas {
+  margin: 32px 0 12px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.area {
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.area h3 {
+  font-size: 14px;
+}
+
+.area p {
+  padding: 0;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.areas {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .areas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.atencao {
+  margin-top: 24px;
+  padding: 16px;
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+  border-radius: 12px;
+}
+
+.atencao h2 {
+  font-size: 16px;
+  color: #92400e;
+}
+
+.atencao p {
+  padding: 0;
+  margin: 8px 0;
+}
+
+.atencao a {
+  color: var(--roxo);
+  text-decoration: none;
+}
+
+.atencao a:hover,
+.atencao a:focus {
+  text-decoration: underline;
+}
+
+.gabarito {
+  margin-top: 16px;
+  color: var(--roxo);
+}
+
+.gabarito summary {
+  cursor: pointer;
+}
+
+.barra {
+  height: 12px;
+  background-color: #e5e7eb;
+  border-radius: 6px;
+}
+
+.barra-cheia {
+  height: 100%;
+  border-radius: 6px;
+}
+
+.p100 { width: 100%; }
+.p50 { width: 50%; }
+
+.linguagens .barra-cheia { background-color: #8b5cf6; }
+.humanas .barra-cheia { background-color: #f59e0b; }
+.natureza .barra-cheia { background-color: #0ea5e9; }
+.matematica .barra-cheia { background-color: #10b981; }

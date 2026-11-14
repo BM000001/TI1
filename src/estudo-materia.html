@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulos da matéria | PontoEdu</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/conteudos.css">
+</head>
+<body data-pagina="aluno-modulos">
+  <header class="site-header">
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-button">
+      <span class="visually-hidden">Abrir ou fechar o menu</span>
+      <span class="icon-open">☰</span>
+      <span class="icon-close">×</span>
+    </label>
+    <a href="cronograma.html" class="brand" aria-label="PontoEdu — página inicial">PontoEdu</a>
+    <section class="user-card" aria-label="Usuário conectado">
+      <span class="user-avatar" aria-hidden="true">AL</span>
+      <div><p class="user-name">Estudante</p><p class="user-school">PontoEdu</p></div>
+    </section>
+  </header>
+  <nav class="main-nav" aria-label="Navegação principal">
+    <h2 class="main-nav-title">ENEM 2026</h2>
+    <ul>
+      <li><a href="cronograma.html">Cronograma</a></li>
+      <li><a href="materias.html">Matérias</a></li>
+      <li><a href="simulados.html">Simulados</a></li>
+      <li><a href="redacao.html">Redação</a></li>
+      <li><a href="relatorio_use.html">Desempenho</a></li>
+    </ul>
+    <ul>
+      <li><a href="configuracoes.html">Configurações</a></li>
+      <li><a href="login.html">Sair</a></li>
+    </ul>
+  </nav>
+  <label for="menu-toggle" class="menu-overlay"><span class="visually-hidden">Fechar o menu</span></label>
+
+  <main class="container pd-panel">
+    <p id="pd-mensagem" class="pd-mensagem" role="status" aria-live="polite" hidden></p>
+    <section class="pd-topo" data-requer-registro>
+      <div>
+        <a href="materias.html" class="link-voltar">← Voltar às matérias</a>
+        <h1 id="nome-materia">Matéria</h1>
+        <p id="descricao-materia" class="pd-descricao"></p>
+      </div>
+    </section>
+    <h2 data-requer-registro>Módulos disponíveis</h2>
+    <div id="lista-modulos" class="pd-lista" data-requer-registro></div>
+  </main>
+  <footer>© 2026 PontoEdu. Todos os direitos reservados.</footer>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/conteudos-storage.js"></script>
+  <script src="assets/js/conteudos-ui.js"></script>
+</body>
+</html>

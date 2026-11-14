@@ -1,0 +1,1308 @@
+/* ==========================================================================
+   PontoEdu - Cronograma semanal
+   ========================================================================== */
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variáveis: os nomes antigos desta tela apontam para as cores e
+   fontes padrão de base.css (--roxo, --texto, --fonte...). */
+:root {
+  --roxo-principal: var(--roxo);
+  --tinta: var(--texto); /* cor dos títulos */
+  --fonte-texto: var(--fonte);
+  --fundo-pagina: var(--fundo);
+  --fundo-coluna: var(--cinza-claro);
+  --texto-principal: var(--texto);
+  --texto-secundario: var(--cinza);
+
+  /* Cores das áreas do ENEM */
+  --badge-verde-texto: #2e7d32; /* Matemática */
+  --badge-roxo-texto: #7b1fa2; /* Linguagens */
+  --badge-laranja-texto: #c2410c; /* Humanas */
+  --badge-azul-texto: #1565c0; /* Ciências da Natureza */
+}
+
+html {
+  font-family: var(--fonte-texto);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+}
+
+/* Esconde o texto na tela, mas mantém para leitores de tela */
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+body {
+  color: var(--texto-principal);
+  background: var(--fundo-pagina);
+}
+
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--roxo-principal);
+  outline-offset: 2px;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Container: centraliza o conteúdo em telas largas
+   ========================================================================== */
+.resumo-pagina,
+.controles-superiores,
+#cronograma-semanal {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   Resumo da semana: título à esquerda, trilha de progresso à direita
+   ========================================================================== */
+.resumo-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding: 40px 24px 28px;
+}
+
+.resumo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.data-atual {
+  font-weight: 700;
+  color: var(--roxo-principal);
+}
+
+.titulo-pagina {
+  /* cresce com a tela: mínimo 2.2rem, máximo 3.4rem */
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+
+.subtitulo-pagina {
+  max-width: 42ch;
+  color: var(--texto-secundario);
+}
+
+/* Trilha: uma bolinha para cada tópico da semana, na ordem de estudo */
+.trilha {
+  flex: 0 1 460px;
+  min-width: 0;
+}
+
+.trilha-resumo {
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Efeito de marca-texto: amarelo só na metade de baixo da linha */
+.trilha-resumo mark {
+  padding: 0 3px;
+  background: linear-gradient(transparent 45%, var(--marca-texto) 45%);
+  color: inherit;
+  font-weight: 700;
+}
+
+.trilha-passos {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  list-style: none;
+}
+
+.passo {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* Linha que liga cada bolinha à anterior */
+.passo::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--borda);
+  transform: translateY(-50%);
+}
+
+.passo:first-child::before {
+  display: none;
+}
+
+.passo-concluido::before,
+.passo-atual::before {
+  background: var(--roxo-principal);
+}
+
+.passo-numero {
+  position: relative;
+  z-index: 1; /* fica por cima da linha da bolinha seguinte */
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--borda);
+  border-radius: 50%;
+  background: #ffffff;
+  font-family: var(--fonte-titulo);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--texto-secundario);
+}
+
+.passo-concluido .passo-numero {
+  background: var(--roxo-principal);
+  border-color: var(--roxo-principal);
+  color: #ffffff;
+}
+
+.passo-revisao .passo-numero {
+  background: #fff6d6;
+  border-color: #e0a800;
+  color: #7a5500;
+}
+
+/* Tópico atual: contorno amarelo, como se fosse marcado com marca-texto */
+.passo-atual .passo-numero {
+  box-shadow: 0 0 0 4px var(--marca-texto);
+}
+
+/* Cada dia ocupa a largura de 2 tópicos */
+.trilha-dias {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 8px;
+  list-style: none;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   Controles superiores
+   ========================================================================== */
+.controles-superiores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+/* Navegador de semana */
+.navegador-semana {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navegador-semana button {
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.navegador-semana button:hover {
+  border-color: var(--roxo-principal);
+  color: var(--roxo-principal);
+}
+
+.semana-atual {
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Ênfase escolhida no login: só informa, não é um filtro.
+   O link "Alterar" leva para o perfil, onde a preferência é trocada. */
+.enfase-atual {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 14px;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--badge-verde-texto); /* cor da área Matemática */
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+.enfase-atual strong {
+  color: var(--tinta);
+}
+
+.enfase-alterar {
+  font-weight: 700;
+  color: var(--roxo-principal);
+}
+
+/* Alternador de visão */
+.alternador-visao {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.alternador-opcao {
+  padding: 8px 18px;
+  color: var(--texto-secundario);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alternador-opcao + .alternador-opcao {
+  border-left: 1px solid var(--borda);
+}
+
+a.alternador-opcao:hover {
+  background: var(--fundo-coluna);
+}
+
+.alternador-opcao.ativo,
+.alternador-opcao.ativo:hover {
+  background: var(--roxo-principal);
+  color: #ffffff;
+}
+
+
+/* ==========================================================================
+   Cronograma semanal: cada dia é uma folha branca sobre o caderno
+   ========================================================================== */
+#cronograma-semanal {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding: 0 24px 96px; /* espaço embaixo para o botão de ajuda */
+  align-items: stretch; /* todas as colunas com a mesma altura */
+}
+
+.coluna-dia {
+  min-width: 0;
+  overflow: hidden; /* o fundo do hover respeita os cantos arredondados */
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.dia-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 2px solid var(--tinta);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--tinta);
+}
+
+/* Coluna de hoje: borda e título em roxo */
+.coluna-hoje {
+  border-color: var(--roxo-principal);
+}
+
+.coluna-hoje .dia-titulo {
+  border-bottom-color: var(--roxo-principal);
+  color: var(--roxo-principal);
+}
+
+.coluna-hoje .dia-data {
+  font-weight: 700;
+  color: var(--roxo-principal);
+}
+
+.dia-data {
+  font-family: var(--fonte-texto);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--texto-secundario);
+}
+
+/* Dica do carrossel: escondida em telas largas */
+.dica-rolagem {
+  display: none;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto 8px;
+  padding: 0 24px;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+/* ==========================================================================
+   Tópicos do dia: número à esquerda, conteúdo à direita
+   ========================================================================== */
+.card-materia {
+  position: relative; /* referência para o link ocupar o card todo */
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: start;
+  gap: 12px;
+  padding: 16px 14px;
+}
+
+/* Só os cards que têm link mudam de cor ao passar o mouse */
+.card-materia:has(.card-link):hover {
+  background: #f4f1ff;
+}
+
+/* O link fica no nome, mas o ::after estica a área clicável
+   por cima do card inteiro */
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+/* Contorno só quando o link recebe foco pelo teclado (Tab) */
+.card-materia:has(.card-link:focus-visible) {
+  outline: 3px solid var(--roxo-principal);
+  outline-offset: -3px;
+}
+
+/* Ao passar o mouse, o nome fica sublinhado: mostra que é clicável */
+.card-materia:has(.card-link):hover .card-link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Linha pontilhada entre os tópicos, como as pautas do caderno */
+.card-materia + .card-materia {
+  border-top: 1px dashed var(--borda);
+}
+
+/* O número usa o mesmo visual das bolinhas da trilha de progresso */
+.card-numero {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--borda);
+  border-radius: 50%;
+  background: #ffffff;
+  font-family: var(--fonte-titulo);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--texto-secundario);
+}
+
+.card-concluido .card-numero {
+  background: var(--roxo-principal);
+  border-color: var(--roxo-principal);
+  color: #ffffff;
+}
+
+.card-revisao .card-numero {
+  background: #fff6d6;
+  border-color: #e0a800;
+  color: #7a5500;
+}
+
+.card-corpo {
+  min-width: 0;
+}
+
+.card-nome {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--tinta);
+}
+
+.card-topico {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+}
+
+/* Tópico concluído: nome em cinza (ainda legível) e status em verde */
+.card-concluido .card-nome {
+  color: var(--texto-secundario);
+}
+
+.card-concluido .card-status {
+  color: var(--badge-verde-texto);
+  font-weight: 700;
+}
+
+/* Tópico atual: fundo de marca-texto e aviso "Estude agora" */
+.card-atual,
+.card-atual:hover {
+  background: linear-gradient(90deg, #fff7c2, #fffbe3);
+}
+
+.card-atual .card-numero {
+  box-shadow: 0 0 0 4px var(--marca-texto);
+}
+
+.card-agora {
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7a5500;
+}
+
+/* Linha de informações: área, status e XP */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Área do ENEM: bolinha colorida + nome */
+.card-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.card-area::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.area-matematica {
+  color: var(--badge-verde-texto);
+}
+
+.area-linguagens {
+  color: var(--badge-roxo-texto);
+}
+
+.area-humanas {
+  color: var(--badge-laranja-texto);
+}
+
+.area-ciencias {
+  color: var(--badge-azul-texto);
+}
+
+.card-status {
+  color: var(--texto-secundario);
+  font-weight: 400;
+}
+
+/* Tópicos da ênfase duram 90 min: o tempo aparece em destaque */
+.card-duracao {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e8f5e9;
+  color: var(--badge-verde-texto);
+  font-weight: 700;
+}
+
+.card-revisao .card-status {
+  color: #7a5500;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Botão de ajuda fixo no canto da tela
+   ========================================================================== */
+.btn-ajuda {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: var(--tinta);
+  color: #ffffff;
+  font-family: var(--fonte-titulo);
+  font-size: 1.3rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(31, 33, 64, 0.3);
+}
+
+.btn-ajuda:hover {
+  background: var(--roxo-principal);
+}
+
+/* ==========================================================================
+   Visão do dia (dia.html)
+   ========================================================================== */
+/* Trilha do dia: só 2 bolinhas, uma para cada tópico de hoje */
+.trilha-dia {
+  flex-basis: 340px;
+}
+
+.trilha-dia .trilha-passos,
+.trilha-dia .trilha-dias {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 220px;
+}
+
+/* Na visão do dia o conteúdo é mais estreito, como no protótipo */
+.pagina-dia .resumo-pagina,
+.pagina-dia .controles-superiores,
+.pagina-dia .layout-dia {
+  max-width: 880px;
+}
+
+/* Cards flutuantes da visão do dia: cada tópico é uma peça separada,
+   com cantos bem arredondados e sombra suave (como no protótipo) */
+.lista-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: visible;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.lista-dia .dia-titulo {
+  padding: 0 4px;
+  border-bottom: none;
+}
+
+.lista-dia .card-detalhado {
+  overflow: hidden; /* o fundo respeita os cantos arredondados */
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(31, 33, 64, 0.07);
+}
+
+/* Entre cards separados não precisa da linha tracejada */
+.lista-dia .card-materia + .card-materia {
+  border-top: 1px solid var(--borda);
+}
+
+.lista-dia .card-atual {
+  border-color: #f2d76b;
+  background: linear-gradient(90deg, #fff7c2, #fffbe3);
+}
+
+/* Progresso do dia também vira um card flutuante */
+.pagina-dia .trilha-dia {
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(31, 33, 64, 0.07);
+}
+
+.pagina-dia .trilha-dia .trilha-passos,
+.pagina-dia .trilha-dia .trilha-dias {
+  max-width: none;
+}
+
+/* Uma coluna só, centralizada: a lista de hoje */
+.layout-dia {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ==========================================================================
+   Card que abre e fecha: <details> + <summary> (sem JavaScript)
+   ========================================================================== */
+.card-detalhado {
+  display: block; /* o layout agora fica no <summary> */
+  padding: 0;
+}
+
+/* Parte sempre visível: número, matéria, tópico e a setinha */
+.card-resumo {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  cursor: pointer;
+  list-style: none; /* tira o triângulo padrão do navegador */
+}
+
+.card-resumo::-webkit-details-marker {
+  display: none; /* tira o triângulo no Safari */
+}
+
+.card-pendente .card-resumo:hover {
+  background: #f4f1ff;
+}
+
+.card-resumo:focus-visible {
+  outline: 3px solid var(--roxo-principal);
+  outline-offset: -3px;
+}
+
+/* Os spans dentro do resumo viram blocos, um embaixo do outro */
+.card-resumo .card-agora,
+.card-resumo .card-nome,
+.card-resumo .card-topico {
+  display: block;
+}
+
+.card-resumo .card-meta {
+  display: flex;
+}
+
+.card-detalhado .card-numero {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.card-detalhado .card-nome {
+  font-size: 1.4rem;
+}
+
+/* Setinha: aponta para a direita fechada e gira para baixo quando abre */
+.card-seta {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--texto-secundario);
+  transition: transform 0.2s ease;
+}
+
+.card-detalhes[open] .card-seta {
+  transform: rotate(90deg);
+  color: var(--roxo-principal);
+}
+
+.card-resumo:hover .card-seta {
+  background: rgba(91, 63, 217, 0.1);
+  color: var(--roxo-principal);
+}
+
+/* Parte que aparece ao abrir: alinhada com o texto, não com o número */
+.card-conteudo {
+  padding: 0 20px 24px 76px; /* 20 + 40 (número) + 16 (espaço) */
+}
+
+/* Quem prefere menos movimento não vê a setinha girando */
+@media (prefers-reduced-motion: reduce) {
+  .card-seta {
+    transition: none;
+  }
+}
+
+.card-horario {
+  color: var(--texto-secundario);
+  font-weight: 400;
+}
+
+.etapas-titulo {
+  margin-top: 4px;
+  font-family: var(--fonte-texto);
+  font-size: 0.9rem;
+  color: var(--tinta);
+}
+
+/* Lista de etapas: cada uma com uma caixinha de seleção desenhada no CSS */
+.card-etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 440px;
+  margin-top: 10px;
+  list-style: none;
+}
+
+.card-etapas li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+/* Caixinha de cada etapa: um checkbox de verdade, marcado pelo aluno
+   (o JavaScript em assets/js/progresso.js salva o que foi marcado) */
+.etapa-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--roxo-principal);
+  cursor: pointer;
+}
+
+.card-etapas .etapa-feita {
+  color: var(--texto-secundario);
+}
+
+/* Cada etapa abre o material dela (videoaula, resumo ou exercícios) */
+.etapa-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--borda);
+  text-underline-offset: 3px;
+}
+
+.etapa-link:hover {
+  color: var(--roxo-principal);
+  text-decoration-color: currentColor;
+}
+
+.etapa-tempo {
+  margin-left: auto;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+/* Botão principal da tela */
+.btn-comecar {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-comecar:hover {
+  background: var(--roxo-principal);
+}
+
+/* ==========================================================================
+   Visão do mês (mes.html): calendário em grade de 7 colunas
+   ========================================================================== */
+
+/* Legenda das cores, à direita do título */
+.legenda-mes {
+  padding: 18px 22px;
+  background: #ffffff;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(31, 33, 64, 0.07);
+}
+
+.legenda-titulo {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: var(--tinta);
+}
+
+.legenda-lista {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px 24px;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--texto-secundario);
+}
+
+.legenda-lista li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legenda-simulado {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--tinta);
+}
+
+.calendario-mes {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* Nomes dos dias da semana em cima da grade */
+.cal-dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 0 1px 8px;
+  list-style: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--texto-secundario);
+}
+
+.cal-dias-semana li {
+  padding-left: 10px;
+}
+
+/* A grade: o gap de 1px com fundo cinza desenha as linhas entre os dias */
+.calendario {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  list-style: none;
+  background: var(--borda);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(31, 33, 64, 0.07);
+}
+
+.cal-dia {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  background: #ffffff;
+}
+
+/* Só os dias com estudo têm altura mínima: as semanas antes do
+   início do plano ficam baixinhas e não desperdiçam espaço */
+.cal-dia:not(.cal-sem-estudo) {
+  min-height: 128px;
+}
+
+.cal-fim-de-semana {
+  background: #fafbfd;
+}
+
+/* Dias de agosto e outubro: apagados */
+.cal-fora {
+  background: #f4f5f8;
+}
+
+.cal-fora .cal-numero {
+  color: #a3abb2;
+}
+
+.cal-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-numero {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  font-family: var(--fonte-titulo);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--tinta);
+}
+
+/* Nome do dia só aparece no celular (na grade já tem o cabeçalho) */
+.cal-semana-nome {
+  display: none;
+}
+
+/* Hoje: número dentro de um círculo roxo e borda roxa no dia */
+.cal-hoje {
+  position: relative;
+  box-shadow: inset 0 0 0 2px var(--roxo-principal);
+}
+
+.cal-hoje .cal-numero {
+  border-radius: 50%;
+  background: var(--roxo-principal);
+  color: #ffffff;
+}
+
+.cal-hoje-rotulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--roxo-principal);
+}
+
+/* Tópicos do dia: bolinha da área + nome da matéria */
+.cal-topicos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  list-style: none;
+}
+
+.cal-topicos li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.cal-area {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Nome longo é cortado com "..." para não quebrar a grade */
+.cal-materia {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* O assunto só aparece no celular, onde tem espaço na largura */
+.cal-assunto {
+  display: none;
+}
+
+.cal-topicos .topico-concluido {
+  color: var(--texto-secundario);
+  font-weight: 400;
+}
+
+.cal-topicos .topico-concluido .cal-materia::after {
+  content: " ✓";
+  color: var(--badge-verde-texto);
+  font-weight: 700;
+}
+
+.cal-topicos .topico-revisao .cal-materia::after {
+  content: " ↻";
+  color: #7a5500;
+}
+
+.cal-link {
+  margin-top: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--roxo-principal);
+}
+
+.cal-simulado {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--tinta);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Responsividade
+   Estratégia (desktop first):
+   - acima de 1200px: os 5 dias lado a lado
+   - 769px a 1200px: os dias viram um carrossel com rolagem horizontal
+   - até 768px: tudo em uma coluna, controles ocupando a largura toda
+   - até 400px: ajustes finos para celulares pequenos
+   ========================================================================== */
+
+/* Notebooks e tablets: carrossel horizontal dos dias */
+@media (max-width: 1200px) {
+  #cronograma-semanal {
+    /* 5 colunas de 280px: não cabem na tela, então a área rola de lado */
+    grid-template-columns: repeat(5, 280px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* a rolagem "encaixa" em cada dia */
+    scroll-padding-left: 24px;
+    padding-top: 4px;
+  }
+
+  .coluna-dia {
+    scroll-snap-align: start;
+  }
+
+  /* Dica que só aparece quando o carrossel está ativo */
+  .dica-rolagem {
+    display: block;
+  }
+}
+
+/* Tablets: menos espaço nas laterais */
+@media (max-width: 992px) {
+  .controles-superiores {
+    padding: 16px;
+  }
+
+  .resumo-pagina {
+    padding: 28px 16px 20px;
+  }
+
+  #cronograma-semanal {
+    padding: 4px 16px 96px;
+    scroll-padding-left: 16px;
+  }
+
+  .dica-rolagem {
+    padding: 0 16px;
+  }
+
+  .layout-dia,
+  .calendario-mes {
+    padding: 0 16px 96px;
+  }
+
+  .cal-dia {
+    padding: 8px 6px;
+  }
+
+  .cal-dia:not(.cal-sem-estudo) {
+    min-height: 112px;
+  }
+
+  .cal-topicos li {
+    font-size: 0.72rem;
+  }
+}
+
+/* Celulares: uma coluna só */
+@media (max-width: 768px) {
+  .resumo-pagina {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .trilha {
+    flex-basis: auto;
+  }
+
+  /* Controles empilhados, cada um com a largura toda */
+  .controles-superiores {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .navegador-semana,
+  .enfase-atual,
+  .alternador-visao {
+    width: 100%;
+  }
+
+  .semana-atual {
+    flex: 1;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .alternador-opcao {
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Alvos de toque maiores: no mínimo 44px de altura */
+  .navegador-semana button,
+  .alternador-opcao {
+    min-height: 44px;
+  }
+
+  .navegador-semana button {
+    width: 44px;
+  }
+
+  .alternador-opcao {
+    display: grid;
+    place-items: center;
+  }
+
+  /* Semana: volta para uma coluna, sem carrossel */
+  #cronograma-semanal {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 0 16px 88px;
+  }
+
+  .dica-rolagem {
+    display: none;
+  }
+
+  /* Mês: a grade de 7 colunas vira uma lista só com os dias de estudo */
+  .cal-dias-semana,
+  .cal-sem-estudo {
+    display: none;
+  }
+
+  .calendario {
+    grid-template-columns: 1fr;
+  }
+
+  .cal-dia,
+  .cal-dia:not(.cal-sem-estudo) {
+    min-height: 0;
+    padding: 14px 16px;
+  }
+
+  .cal-semana-nome {
+    display: inline;
+    font-weight: 700;
+    color: var(--texto-secundario);
+  }
+
+  .cal-topicos li {
+    font-size: 0.9rem;
+  }
+
+  .cal-assunto {
+    display: inline;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-weight: 400;
+    color: var(--texto-secundario);
+  }
+
+  .cal-assunto::before {
+    content: "– ";
+  }
+
+  .cal-materia {
+    flex-shrink: 0;
+  }
+
+  .cal-link {
+    font-size: 0.85rem;
+  }
+
+  .legenda-lista {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+
+  .btn-ajuda {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  /* Visão do dia */
+  .card-resumo {
+    grid-template-columns: 32px 1fr auto;
+    gap: 12px;
+    padding: 18px 14px;
+  }
+
+  .card-detalhado .card-numero {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+
+  .card-detalhado .card-nome {
+    font-size: 1.2rem;
+  }
+
+  .card-conteudo {
+    padding: 0 14px 20px 58px; /* 14 + 32 + 12 */
+  }
+
+  .btn-comecar {
+    display: block;
+    text-align: center;
+  }
+
+  .passo-numero {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Celulares pequenos (ex.: 320px a 400px) */
+@media (max-width: 400px) {
+  .resumo-pagina,
+  .controles-superiores {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #cronograma-semanal,
+  .layout-dia,
+  .calendario-mes {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* As 10 bolinhas da trilha precisam caber em ~300px */
+  .passo-numero {
+    width: 24px;
+    height: 24px;
+    font-size: 0.7rem;
+  }
+
+  .card-conteudo {
+    padding-left: 14px; /* sem recuo: a lista usa a largura toda */
+  }
+
+  .etapa-tempo {
+    font-size: 0.8rem;
+  }
+
+  .navegador-semana {
+    gap: 6px;
+  }
+
+  .semana-atual {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}

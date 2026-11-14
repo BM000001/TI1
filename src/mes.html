@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PontoEdu - Calendário do mês</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/cronograma.css" />
+  </head>
+  <body class="pagina-mes">
+  <header class="site-header">
+    <!-- Menu sem JavaScript: o ☰ é o label de um checkbox escondido (estilo em assets/css/base.css) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-button">
+      <span class="visually-hidden">Abrir ou fechar o menu</span>
+      <span class="icon-open"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span>
+      <span class="icon-close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+    </label>
+
+    <a href="cronograma.html" class="brand" aria-label="PontoEdu — página inicial">PontoEdu</a>
+
+    <span class="xp-badge" aria-label="Você tem 120 XP">⚡ 120 XP</span>
+
+    <section class="user-card" aria-label="Usuário conectado">
+      <span class="user-avatar" aria-hidden="true">AM</span>
+      <div>
+        <p class="user-name">Ana Martins</p>
+        <p class="user-school">EE João Silva</p>
+      </div>
+    </section>
+  </header>
+
+  <nav class="main-nav" aria-labelledby="main-nav-title">
+    <h2 class="main-nav-title" id="main-nav-title">ENEM 2026</h2>
+    <ul>
+      <li><a href="cronograma.html" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Cronograma</a></li>
+      <li><a href="materias.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2 2 0 0 1 6.5 2z"/></svg>Matérias</a></li>
+      <li><a href="simulados.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>Simulados</a></li>
+      <li><a href="redacao.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Redação</a></li>
+      <li><a href="relatorio_use.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Desempenho</a></li>
+    </ul>
+    <ul>
+      <li><a href="configuracoes.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Configurações</a></li>
+      <li><a href="login.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair</a></li>
+    </ul>
+  </nav>
+  <label for="menu-toggle" class="menu-overlay"><span class="visually-hidden">Fechar o menu</span></label>
+
+    <section class="resumo-pagina">
+      <div class="resumo-texto">
+        <p class="data-atual">Terça-feira, 15 de setembro</p>
+        <h1 class="titulo-pagina">Setembro</h1>
+        <p class="subtitulo-pagina">
+          26 tópicos e 2 simulados planejados até o fim do mês,
+          8 deles de Matemática. Você já concluiu 2 tópicos.
+        </p>
+      </div>
+
+      <div class="legenda-mes">
+        <h2 class="legenda-titulo">Cores das áreas</h2>
+        <ul class="legenda-lista">
+          <li><span class="cal-area area-matematica"></span>Matemática</li>
+          <li><span class="cal-area area-linguagens"></span>Linguagens</li>
+          <li><span class="cal-area area-humanas"></span>Humanas</li>
+          <li><span class="cal-area area-ciencias"></span>Ciências da Natureza</li>
+          <li><span class="legenda-simulado"></span>Simulado ENEM</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="controles-superiores">
+      <div class="navegador-semana">
+        <button aria-label="Mês anterior">‹</button>
+        <div class="semana-atual">Setembro de 2026</div>
+        <button aria-label="Próximo mês">›</button>
+      </div>
+
+      <p class="enfase-atual">
+        <span class="enfase-texto">
+          Ênfase em <strong>Matemática</strong>
+        </span>
+        <a class="enfase-alterar" href="configuracoes.html">Alterar</a>
+      </p>
+
+      <nav class="alternador-visao" aria-label="Alternar visão">
+        <a class="alternador-opcao" href="dia.html">Dia</a>
+        <a class="alternador-opcao" href="cronograma.html">Semana</a>
+        <a class="alternador-opcao ativo" href="mes.html" aria-current="page">Mês</a>
+      </nav>
+    </section>
+
+    <main class="calendario-mes">
+      <h2 class="visualmente-oculto">Calendário de setembro de 2026</h2>
+
+      <ul class="cal-dias-semana" aria-hidden="true">
+        <li>Seg</li>
+        <li>Ter</li>
+        <li>Qua</li>
+        <li>Qui</li>
+        <li>Sex</li>
+        <li>Sáb</li>
+        <li>Dom</li>
+      </ul>
+
+      <ol class="calendario">
+          <li class="cal-dia cal-fora cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-08-31">31</time>
+              <span class="cal-semana-nome">Segunda</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-01">1</time>
+              <span class="cal-semana-nome">Terça</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-02">2</time>
+              <span class="cal-semana-nome">Quarta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-03">3</time>
+              <span class="cal-semana-nome">Quinta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-04">4</time>
+              <span class="cal-semana-nome">Sexta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-05">5</time>
+              <span class="cal-semana-nome">Sábado</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-06">6</time>
+              <span class="cal-semana-nome">Domingo</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-07">7</time>
+              <span class="cal-semana-nome">Segunda</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-08">8</time>
+              <span class="cal-semana-nome">Terça</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-09">9</time>
+              <span class="cal-semana-nome">Quarta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-10">10</time>
+              <span class="cal-semana-nome">Quinta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-11">11</time>
+              <span class="cal-semana-nome">Sexta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-12">12</time>
+              <span class="cal-semana-nome">Sábado</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-13">13</time>
+              <span class="cal-semana-nome">Domingo</span>
+            </div>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-14">14</time>
+              <span class="cal-semana-nome">Segunda</span>
+            </div>
+            <ul class="cal-topicos">
+              <li class="topico-concluido">
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Funções do 2º grau</span>
+                <span class="visualmente-oculto">(Matemática, concluído)</span>
+              </li>
+              <li class="topico-concluido">
+                <span class="cal-area area-linguagens" aria-hidden="true"></span>
+                <span class="cal-materia">Língua Portuguesa</span>
+                <span class="cal-assunto">Coesão e coerência</span>
+                <span class="visualmente-oculto">(Linguagens, concluído)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia cal-hoje" aria-current="date">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-15">15</time>
+              <span class="cal-semana-nome">Terça</span><span class="cal-hoje-rotulo">Hoje</span>
+            </div>
+            <ul class="cal-topicos">
+              <li class="topico-revisao">
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Função exponencial</span>
+                <span class="visualmente-oculto">(Matemática, revisar)</span>
+              </li>
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Física</span>
+                <span class="cal-assunto">Cinemática: MRU e MRUV</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+            </ul>
+            <a class="cal-link" href="dia.html">Ver estudos de hoje</a>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-16">16</time>
+              <span class="cal-semana-nome">Quarta</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-humanas" aria-hidden="true"></span>
+                <span class="cal-materia">História</span>
+                <span class="cal-assunto">Brasil República</span>
+                <span class="visualmente-oculto">(Humanas, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Química</span>
+                <span class="cal-assunto">Estequiometria</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-17">17</time>
+              <span class="cal-semana-nome">Quinta</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Logaritmos</span>
+                <span class="visualmente-oculto">(Matemática, a fazer)</span>
+              </li>
+              <li class="topico-revisao">
+                <span class="cal-area area-linguagens" aria-hidden="true"></span>
+                <span class="cal-materia">Redação</span>
+                <span class="cal-assunto">Introdução e tese</span>
+                <span class="visualmente-oculto">(Linguagens, revisar)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-18">18</time>
+              <span class="cal-semana-nome">Sexta</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Biologia</span>
+                <span class="cal-assunto">Mitose e meiose</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-humanas" aria-hidden="true"></span>
+                <span class="cal-materia">Geografia</span>
+                <span class="cal-assunto">Globalização</span>
+                <span class="visualmente-oculto">(Humanas, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-19">19</time>
+              <span class="cal-semana-nome">Sábado</span>
+            </div>
+            <p class="cal-simulado">Simulado ENEM</p>
+          </li>
+          <li class="cal-dia cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-20">20</time>
+              <span class="cal-semana-nome">Domingo</span>
+            </div>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-21">21</time>
+              <span class="cal-semana-nome">Segunda</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Progressão aritmética</span>
+                <span class="visualmente-oculto">(Matemática, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-linguagens" aria-hidden="true"></span>
+                <span class="cal-materia">Literatura</span>
+                <span class="cal-assunto">Modernismo</span>
+                <span class="visualmente-oculto">(Linguagens, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-22">22</time>
+              <span class="cal-semana-nome">Terça</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Progressão geométrica</span>
+                <span class="visualmente-oculto">(Matemática, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Física</span>
+                <span class="cal-assunto">Leis de Newton</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-23">23</time>
+              <span class="cal-semana-nome">Quarta</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-humanas" aria-hidden="true"></span>
+                <span class="cal-materia">História</span>
+                <span class="cal-assunto">Era Vargas</span>
+                <span class="visualmente-oculto">(Humanas, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Química</span>
+                <span class="cal-assunto">Soluções</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-24">24</time>
+              <span class="cal-semana-nome">Quinta</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Geometria plana</span>
+                <span class="visualmente-oculto">(Matemática, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-linguagens" aria-hidden="true"></span>
+                <span class="cal-materia">Redação</span>
+                <span class="cal-assunto">Desenvolvimento</span>
+                <span class="visualmente-oculto">(Linguagens, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-25">25</time>
+              <span class="cal-semana-nome">Sexta</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Biologia</span>
+                <span class="cal-assunto">Genética</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-humanas" aria-hidden="true"></span>
+                <span class="cal-materia">Geografia</span>
+                <span class="cal-assunto">Urbanização</span>
+                <span class="visualmente-oculto">(Humanas, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-26">26</time>
+              <span class="cal-semana-nome">Sábado</span>
+            </div>
+            <p class="cal-simulado">Simulado ENEM</p>
+          </li>
+          <li class="cal-dia cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-27">27</time>
+              <span class="cal-semana-nome">Domingo</span>
+            </div>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-28">28</time>
+              <span class="cal-semana-nome">Segunda</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Trigonometria</span>
+                <span class="visualmente-oculto">(Matemática, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-linguagens" aria-hidden="true"></span>
+                <span class="cal-materia">Inglês</span>
+                <span class="cal-assunto">Interpretação de texto</span>
+                <span class="visualmente-oculto">(Linguagens, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-29">29</time>
+              <span class="cal-semana-nome">Terça</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-matematica" aria-hidden="true"></span>
+                <span class="cal-materia">Matemática</span>
+                <span class="cal-assunto">Estatística</span>
+                <span class="visualmente-oculto">(Matemática, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Física</span>
+                <span class="cal-assunto">Energia</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-09-30">30</time>
+              <span class="cal-semana-nome">Quarta</span>
+            </div>
+            <ul class="cal-topicos">
+              <li>
+                <span class="cal-area area-humanas" aria-hidden="true"></span>
+                <span class="cal-materia">História</span>
+                <span class="cal-assunto">Ditadura militar</span>
+                <span class="visualmente-oculto">(Humanas, a fazer)</span>
+              </li>
+              <li>
+                <span class="cal-area area-ciencias" aria-hidden="true"></span>
+                <span class="cal-materia">Química</span>
+                <span class="cal-assunto">Termoquímica</span>
+                <span class="visualmente-oculto">(Ciências, a fazer)</span>
+              </li>
+            </ul>
+          </li>
+          <li class="cal-dia cal-fora cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-10-01">1</time>
+              <span class="cal-semana-nome">Quinta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-fora cal-sem-estudo">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-10-02">2</time>
+              <span class="cal-semana-nome">Sexta</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-fora cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-10-03">3</time>
+              <span class="cal-semana-nome">Sábado</span>
+            </div>
+          </li>
+          <li class="cal-dia cal-fora cal-sem-estudo cal-fim-de-semana">
+            <div class="cal-cabecalho">
+              <time class="cal-numero" datetime="2026-10-04">4</time>
+              <span class="cal-semana-nome">Domingo</span>
+            </div>
+          </li>
+      </ol>
+    </main>
+
+    <button class="btn-ajuda" aria-label="Ajuda" title="Ajuda">?</button>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/progresso.js"></script>
+  </body>
+</html>
